@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bloom</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      background: radial-gradient(circle at top, #1f1629 0%, #0b0910 70%);
+      font-family: system-ui, -apple-system, sans-serif;
+      color: #fff;
+    }
+    .scene {
+      position: relative;
+      width: 340px;
+      height: 440px;
+      display: grid;
+      place-items: center;
+    }
+    .stem {
+      position: absolute;
+      bottom: 20px;
+      width: 8px;
+      height: 210px;
+      border-radius: 999px;
+      background: linear-gradient(to top, #1b5e3a, #42b883);
+      transform-origin: bottom center;
+      animation: sway 4s ease-in-out infinite;
+    }
+    .flower {
+      position: relative;
+      width: 220px;
+      height: 220px;
+      transform: translateY(-45px);
+      animation: sway 4s ease-in-out infinite;
+    }
+    .petal {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 78px;
+      height: 120px;
+      margin-left: -39px;
+      margin-top: -105px;
+      border-radius: 60% 60% 45% 45%;
+      background: linear-gradient(to top, #ff3b7f, #ff9ebb);
+      transform-origin: 50% 105px;
+      opacity: 0.92;
+      box-shadow: 0 0 24px rgba(255, 80, 140, 0.35);
+      animation: bloom 2.2s ease-out forwards;
+    }
+    .center {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 56px;
+      height: 56px;
+      margin: -28px 0 0 -28px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fff3a1, #ffb703);
+      box-shadow: 0 0 28px rgba(255, 200, 60, 0.7);
+      z-index: 5;
+    }
+    .word {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      white-space: nowrap;
+      font-weight: 700;
+      font-size: 20px;
+      letter-spacing: 0.04em;
+      color: #ffd6e7;
+      text-shadow: 0 0 14px rgba(255, 90, 150, 0.85);
+      transform: translate(-50%, -50%);
+      animation: floatPhrase 5.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes bloom {
+      0% { transform: rotate(var(--a)) scale(0.2); opacity: 0; }
+      100% { transform: rotate(var(--a)) scale(1); opacity: 0.92; }
+    }
+    @keyframes sway {
+      0%, 100% { transform: rotate(-2deg); }
+      50% { transform: rotate(2deg); }
+    }
+    @keyframes floatPhrase {
+      0% { opacity: 0; transform: translate(-50%, 10px) scale(0.9); }
+      25% { opacity: 1; }
+      75% { opacity: 1; }
+      100% { opacity: 0; transform: translate(-50%, -155px) scale(1.08); }
+    }
+  </style>
+</head>
+<body>
+  <div class="scene">
+    <div class="stem"></div>
+    <div class="flower" id="flower">
+      <div class="center"></div>
+    </div>
+    <div id="phrases"></div>
+  </div>
+  <script>
+    const phrases = ["Я тебя люблю"];
+    const flower = document.getElementById("flower");
+    const petalCount = 8;
+    for (let i = 0; i < petalCount; i++) {
+      const petal = document.createElement("div");
+      petal.className = "petal";
+      petal.style.setProperty("--a", `${(360 / petalCount) * i}deg`);
+      petal.style.animationDelay = `${i * 0.08}s`;
+      flower.appendChild(petal);
+    }
+    const phrasesBox = document.getElementById("phrases");
+    phrases.forEach((text) => {
+      const el = document.createElement("div");
+      el.className = "word";
+      el.textContent = text;
+      phrasesBox.appendChild(el);
+    });
+  </script>
+</body>
+</html>

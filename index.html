@@ -1,3 +1,4 @@
+<!DOCTYPE html>
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
@@ -36,7 +37,7 @@
 
     const TEXT = "люблю тебя";
     const HEART = "♥";
-    const COUNT = 850; // зменшено для плавності
+    const COUNT = 250;
     const TAU = Math.PI * 2;
 
     function resize() {
@@ -69,7 +70,7 @@
           x: p.x,
           y: p.y,
           z: (Math.random() - 0.5) * 0.45,
-          size: 7 + Math.random() * 4,
+          size: 9 + Math.random() * 5,
           phase: Math.random() * TAU,
           speed: 0.5 + Math.random(),
           delay: Math.random() * 1.5,
@@ -100,17 +101,6 @@
 
     function drawBackground() {
       ctx.fillStyle = "#080008";
-      ctx.fillRect(0, 0, W, H);
-
-      const glow = ctx.createRadialGradient(
-        W / 2, H / 2, 5,
-        W / 2, H / 2, Math.min(W, H) * 0.65
-      );
-      glow.addColorStop(0, "rgba(255,20,130,0.14)");
-      glow.addColorStop(0.5, "rgba(120,0,65,0.06)");
-      glow.addColorStop(1, "rgba(0,0,0,0)");
-
-      ctx.fillStyle = glow;
       ctx.fillRect(0, 0, W, H);
     }
 
@@ -152,32 +142,25 @@
         const x = item.x + movementX;
         const y = item.y + movementY;
 
-        const alpha = (0.65 + 0.35 * Math.sin(time * 2 + p.phase)) * item.progress;
-        const fontSize = Math.max(5, p.size * item.depth);
+        const alpha = (0.7 + 0.3 * Math.sin(time * 2 + p.phase)) * item.progress;
 
-        ctx.font = `${fontSize}px "Courier New", monospace`;
+        ctx.font = `${p.size}px monospace`;
 
         if (p.color > 0.83) {
           ctx.fillStyle = `rgba(255, 255, 255, ${alpha})`;
-          ctx.shadowColor = "#ffffff";
-          ctx.shadowBlur = 10;
         } else {
-          ctx.fillStyle = `rgba(255, 90, 175, ${alpha})`;
-          ctx.shadowColor = "#ff168f";
-          ctx.shadowBlur = 6;
+          ctx.fillStyle = `rgba(255, 105, 180, ${alpha})`;
         }
 
         ctx.fillText(TEXT, x, y);
       }
-
-      ctx.shadowBlur = 0;
     }
 
-    const hearts = Array.from({ length: 45 }, () => ({
+    const hearts = Array.from({ length: 30 }, () => ({
       x: Math.random(),
       y: Math.random(),
-      size: 7 + Math.random() * 13,
-      speed: 0.15 + Math.random() * 0.35,
+      size: 10 + Math.random() * 10,
+      speed: 0.15 + Math.random() * 0.3,
       phase: Math.random() * TAU
     }));
 
@@ -190,20 +173,16 @@
       ctx.textBaseline = "middle";
 
       for (const h of hearts) {
-        const x = h.x * W + Math.sin(time * h.speed + h.phase) * 22;
-        const y = wrapMod(h.y * H - time * h.speed * 22, H + 40) - 20;
+        const x = h.x * W + Math.sin(time * h.speed + h.phase) * 20;
+        const y = wrapMod(h.y * H - time * h.speed * 20, H + 40) - 20;
 
-        const alpha = 0.25 + 0.5 * (0.5 + 0.5 * Math.sin(time * 2 + h.phase));
+        const alpha = 0.3 + 0.5 * (0.5 + 0.5 * Math.sin(time * 2 + h.phase));
 
         ctx.font = `${h.size}px Arial`;
-        ctx.fillStyle = `rgba(255, ${h.size > 14 ? 255 : 105}, 190, ${alpha})`;
-        ctx.shadowColor = "#ff168f";
-        ctx.shadowBlur = 8;
+        ctx.fillStyle = `rgba(255, 105, 180, ${alpha})`;
 
         ctx.fillText(HEART, x, y);
       }
-
-      ctx.shadowBlur = 0;
     }
 
     function animate(timestamp) {

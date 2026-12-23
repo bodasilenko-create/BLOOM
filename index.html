@@ -63,14 +63,14 @@
       particles = [];
       for (let i = 0; i < COUNT; i++) {
         const t = Math.random() * TAU;
-        const r = Math.sqrt(Math.random());
+        const r = 0.2 + Math.sqrt(Math.random()) * 0.8; // трохи зміщено від центру для кращого контуру
         const p = heartPoint(t, r);
 
         particles.push({
           x: p.x,
           y: p.y,
           z: (Math.random() - 0.5) * 0.45,
-          size: 9 + Math.random() * 5,
+          size: 8 + Math.random() * 5,
           phase: Math.random() * TAU,
           speed: 0.5 + Math.random(),
           delay: Math.random() * 1.5,
@@ -136,13 +136,13 @@
 
       for (const item of sorted) {
         const p = item.particle;
-        const movementX = Math.sin(time * p.speed + p.phase) * 2;
-        const movementY = Math.cos(time + p.phase) * 2;
+        const movementX = Math.sin(time * p.speed + p.phase) * 1.5;
+        const movementY = Math.cos(time + p.phase) * 1.5;
 
         const x = item.x + movementX;
         const y = item.y + movementY;
 
-        const alpha = (0.7 + 0.3 * Math.sin(time * 2 + p.phase)) * item.progress;
+        const alpha = (0.75 + 0.25 * Math.sin(time * 2 + p.phase)) * item.progress;
 
         ctx.font = `${p.size}px monospace`;
 
